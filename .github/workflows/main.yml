@@ -39,8 +39,7 @@ jobs:
       - name: Determine target month
         id: target
         run: |
-          if [ -n "${{ github.event.inputs.year }}" ] && [ -n
-          "${{ github.event.inputs.month }}" ]; then
+          if [ -n "${{ github.event.inputs.year }}" ] && [ -n "${{ github.event.inputs.month }}" ]; then
             echo "year=${{ github.event.inputs.year }}" >> "$GITHUB_OUTPUT"
             echo "month=${{ github.event.inputs.month }}" >> "$GITHUB_OUTPUT"
           else
@@ -50,5 +49,4 @@ jobs:
 
       - name: Generate and store puzzles
         run: |
-          python -m api.scripts.generate_monthly_puzzles --year
-          "${{ steps.target.outputs.year }}" --month "${{ steps.target.outputs.month }}"
+          python -m api.scripts.generate_monthly_puzzles --year "${{ steps.target.outputs.year }}" --month "${{ steps.target.outputs.month }}"
