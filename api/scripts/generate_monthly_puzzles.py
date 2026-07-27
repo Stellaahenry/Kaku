@@ -7,7 +7,8 @@ from datetime import date
 from supabase import create_client
 
 from api.generator import generate_kakuro_grid, set_difficulty
-from api.solver import generate_unique_puzzle, puzzle_to_json
+from api.solver import generate_unique_puzzle
+from api.serializer import puzzle_to_json
 
 
 def generate_and_store_month(year: int, month: int):
